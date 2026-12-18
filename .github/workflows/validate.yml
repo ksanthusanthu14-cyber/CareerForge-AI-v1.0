@@ -1,0 +1,52 @@
+name: Validate CareerForge
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate HTML structure and application JavaScript
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          import { Script } from 'node:vm';
+
+          const html = readFileSync('index.html', 'utf8');
+          const requiredIds = [
+            'name', 'interest', 'skills', 'matches', 'roadmap',
+            'jobtext', 'jobanalyse', 'jobresult', 'resourceBtn',
+            'resourceList', 'milestoneInput', 'addMilestone',
+            'progressSummary', 'progressList', 'previewPortfolio',
+            'downloadPortfolio', 'portfolioPreview'
+          ];
+
+          const missing = requiredIds.filter(id =>
+            !html.includes('id="' + id + '"')
+          );
+          if (missing.length) {
+            console.error('Missing required elements:', missing.join(', '));
+            process.exit(1);
+          }
+
+          const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+          if (scripts.length !== 1) {
+            console.error('Expected exactly one inline application script.');
+            process.exit(1);
+          }
+
+          new Script(scripts[0][1], { filename: 'careerforge-inline.js' });
+          console.log('PASS: required interface elements are present.');
+          console.log('PASS: inline JavaScript parses successfully.');
+          NODE
