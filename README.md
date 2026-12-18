@@ -45,3 +45,16 @@ The displayed percentage is a heuristic coverage indicator based on the bundled 
 
 ## Current limitations
 The analyser is deterministic keyword matching against a small bundled catalogue. It is not an LLM-powered semantic parser and may miss synonyms, implicit requirements, or skills outside the catalogue. Treat its output as a first-pass checklist and manually review each job description.
+
+
+
+## Version 1.3 update
+- Fixed structured skill parsing so career matching and proficiency-weighted scoring use the same profile format.
+- Added a working keyword-based job-description analyser for catalogue skills.
+- Added pathway-specific learning links for Embedded Systems, VLSI, Software Engineering, Data & AI, Cloud & DevOps, and Cybersecurity.
+- Learning links point to documentation, practice platforms, or learning sites; they are not represented as guaranteed certificates.
+
+## Validation and limitations
+- The updated JavaScript passed a syntax compilation check.
+- This is not a full browser/device test. Test profile save/restore, pathway selection, career matching, job-description analysis, and each resource link in a browser before presenting it as fully validated.
+- Career scores and job-description matches are heuristic keyword results from a small hand-authored catalogue. They are not semantic AI analysis, job-market data, or hiring predictions.
