@@ -51,4 +51,24 @@ jobs:
           new Script(applicationJs, { filename: 'careerforge-inline.js' });
           console.log('PASS: required interface elements are present.');
           console.log('PASS: inline JavaScript parses successfully.');
+
+          const skillStart = applicationJs.indexOf('const aliases=');
+          const skillEnd = applicationJs.indexOf('function readSkills()', skillStart);
+          if (skillStart < 0 || skillEnd < 0) {
+            console.error('Could not locate skill matching helpers for regression tests.');
+            process.exit(1);
+          }
+          const skillHelpers = applicationJs.slice(skillStart, skillEnd);
+          const regressionTests = skillHelpers + `\nconst tests = [
+            [skillMatch('c', [{ name: 'C', level: 'beginner' }])?.name, 'C', 'exact C match'],
+            [skillMatch('c', [{ name: 'ci/cd', level: 'beginner' }]), undefined, 'C must not match CI/CD'],
+            [skillMatch('verilog', [{ name: 'SystemVerilog', level: 'advanced' }])?.name, 'SystemVerilog', 'Verilog phrase overlap'],
+            [skillMatch('python', [{ name: 'Python', level: 'intermediate' }])?.name, 'Python', 'exact Python match']
+          ];
+          for (const [actual, expected, label] of tests) {
+            if (actual !== expected) throw new Error('FAIL: ' + label + ' (got ' + actual + ')');
+          }
+          console.log('PASS: skill-matching regression tests.');
+          `;
+          new Script(regressionTests, { filename: 'careerforge-skill-tests.js' }).runInNewContext();
           NODE
