@@ -69,3 +69,12 @@ The analyser is deterministic keyword matching against a small bundled catalogue
 
 ## Progress tracker note
 Progress is device/browser-local and is not synced to an account or cloud service. Clearing browser site data may remove saved milestones. The tracker records user-entered progress; it does not independently verify course completion or project quality.
+
+
+## Version 1.5 update
+- Added a career portfolio preview and Markdown export.
+- The export includes the student's selected career direction, self-reported skills and proficiency levels, heuristic pathway-overlap results, and completed/in-progress milestones.
+- The generated Markdown includes a reminder to add project evidence and to validate all claims before sharing.
+
+## Portfolio export limitations
+The portfolio is generated locally in the browser from user-entered data and local progress records. It does not verify credentials, project links, skills, or achievements. Review and edit the Markdown before using it in a resume, LinkedIn profile, or application.
