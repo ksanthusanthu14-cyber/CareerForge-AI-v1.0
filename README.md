@@ -78,3 +78,8 @@ Progress is device/browser-local and is not synced to an account or cloud servic
 
 ## Portfolio export limitations
 The portfolio is generated locally in the browser from user-entered data and local progress records. It does not verify credentials, project links, skills, or achievements. Review and edit the Markdown before using it in a resume, LinkedIn profile, or application.
+
+
+
+## Automated validation
+GitHub Actions runs on pushes to `main` and pull requests targeting `main`. The workflow checks that key application elements exist and that the inline JavaScript parses. This is a lightweight static check; it does not replace interactive browser testing or accessibility testing.
