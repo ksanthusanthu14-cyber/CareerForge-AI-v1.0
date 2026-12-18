@@ -27,3 +27,12 @@ This is a prototype using a small hand-authored role catalogue and deterministic
 
 ## Hackathon integrity
 Only claim features that are implemented and tested. Update the project as features evolve.
+
+
+## Version 1.1 update
+- Skill entries now accept proficiency labels: `beginner`, `intermediate`, or `advanced` (for example, `Python: intermediate, C: beginner`).
+- Career-fit scores weight self-reported proficiency using a transparent rule-based formula.
+- Saved profiles restore the structured skill and proficiency entries from browser localStorage.
+
+### Scoring note
+The displayed percentage is a heuristic coverage indicator based on the bundled role catalogue and self-reported proficiency. It is not a validated assessment, hiring probability, or guarantee of role suitability. Confirm skills with projects and current job descriptions.
