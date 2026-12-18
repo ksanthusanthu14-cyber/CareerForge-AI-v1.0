@@ -53,7 +53,7 @@ jobs:
           console.log('PASS: inline JavaScript parses successfully.');
 
           const skillStart = applicationJs.indexOf('const aliases=');
-          const skillEnd = applicationJs.indexOf('function readSkills()', skillStart);
+          const skillEnd = applicationJs.indexOf('function analyse()', skillStart);
           if (skillStart < 0 || skillEnd < 0) {
             console.error('Could not locate skill matching helpers for regression tests.');
             process.exit(1);
