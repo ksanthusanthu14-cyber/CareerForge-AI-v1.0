@@ -58,3 +58,14 @@ The analyser is deterministic keyword matching against a small bundled catalogue
 - The updated JavaScript passed a syntax compilation check.
 - This is not a full browser/device test. Test profile save/restore, pathway selection, career matching, job-description analysis, and each resource link in a browser before presenting it as fully validated.
 - Career scores and job-description matches are heuristic keyword results from a small hand-authored catalogue. They are not semantic AI analysis, job-market data, or hiring predictions.
+
+
+
+## Version 1.4 update
+- Added a local progress tracker for learning and portfolio milestones.
+- Users can add, complete, and delete milestones.
+- Completion totals and percentage are calculated automatically.
+- Milestones are stored in browser localStorage on the current device/browser.
+
+## Progress tracker note
+Progress is device/browser-local and is not synced to an account or cloud service. Clearing browser site data may remove saved milestones. The tracker records user-entered progress; it does not independently verify course completion or project quality.
