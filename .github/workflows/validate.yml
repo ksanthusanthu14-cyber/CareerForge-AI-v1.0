@@ -40,6 +40,20 @@ jobs:
             process.exit(1);
           }
 
+          const accessibilityChecks = [
+            ['skip link', /<a[^>]*class="skip-link"[^>]*href="#main-content"/i.test(html)],
+            ['main landmark target', /<main[^>]*id="main-content"/i.test(html)],
+            ['career matches live region', /id="matches"[^>]*aria-live="polite"/i.test(html)],
+            ['job analysis live region', /id="jobresult"[^>]*aria-live="polite"/i.test(html)],
+            ['progress list change announcements', /id="progressList"[^>]*aria-live="polite"[^>]*aria-relevant="additions removals text"/i.test(html)],
+            ['portfolio preview live region', /id="portfolioPreview"[^>]*aria-live="polite"/i.test(html)]
+          ];
+          const accessibilityFailures = accessibilityChecks.filter(([, passed]) => !passed).map(([name]) => name);
+          if (accessibilityFailures.length) {
+            console.error('Accessibility smoke checks failed:', accessibilityFailures.join(', '));
+            process.exit(1);
+          }
+
           const scriptStart = html.indexOf('<script>');
           const scriptEnd = html.indexOf('</script>', scriptStart);
           if (scriptStart < 0 || scriptEnd < 0 || html.indexOf('<script>', scriptStart + 1) >= 0) {
