@@ -36,3 +36,12 @@ Only claim features that are implemented and tested. Update the project as featu
 
 ### Scoring note
 The displayed percentage is a heuristic coverage indicator based on the bundled role catalogue and self-reported proficiency. It is not a validated assessment, hiring probability, or guarantee of role suitability. Confirm skills with projects and current job descriptions.
+
+
+## Version 1.2 update
+- Added a job-description analyser that extracts matching terms from the bundled role-skill catalogue.
+- Compares detected catalogue skills with the saved student profile and displays overlap and potential gaps.
+- Skill profile entries support `Skill: beginner`, `Skill: intermediate`, or `Skill: advanced` syntax.
+
+## Current limitations
+The analyser is deterministic keyword matching against a small bundled catalogue. It is not an LLM-powered semantic parser and may miss synonyms, implicit requirements, or skills outside the catalogue. Treat its output as a first-pass checklist and manually review each job description.
