@@ -40,13 +40,15 @@ jobs:
             process.exit(1);
           }
 
-          const scripts = [...html.matchAll(/<script>([\s\\S]*?)<\/script>/g)];
-          if (scripts.length !== 1) {
+          const scriptStart = html.indexOf('<script>');
+          const scriptEnd = html.indexOf('</script>', scriptStart);
+          if (scriptStart < 0 || scriptEnd < 0 || html.indexOf('<script>', scriptStart + 1) >= 0) {
             console.error('Expected exactly one inline application script.');
             process.exit(1);
           }
 
-          new Script(scripts[0][1], { filename: 'careerforge-inline.js' });
+          const applicationJs = html.slice(scriptStart + 8, scriptEnd);
+          new Script(applicationJs, { filename: 'careerforge-inline.js' });
           console.log('PASS: required interface elements are present.');
           console.log('PASS: inline JavaScript parses successfully.');
           NODE
